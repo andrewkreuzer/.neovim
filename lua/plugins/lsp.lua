@@ -2,22 +2,20 @@ return {
   {
     'neovim/nvim-lspconfig',
     config = function()
-      local lspconfig = require('lspconfig')
-
-      lspconfig.gopls.setup {}
-      lspconfig.clangd.setup {}
-      lspconfig.pyright.setup {}
-      lspconfig.ocamllsp.setup {}
-      lspconfig.ts_ls.setup {}
-      lspconfig.nixd.setup {}
-      lspconfig.zls.setup {}
-      lspconfig.terraformls.setup {}
-      lspconfig.jdtls.setup {}
-      lspconfig.lua_ls.setup {}
-      lspconfig.svelte.setup {}
-      lspconfig.yamlls.setup {
+      vim.lsp.enable('gopls')
+      vim.lsp.enable('clangd')
+      vim.lsp.enable('pyright')
+      vim.lsp.enable('ocamllsp')
+      vim.lsp.enable('ts_ls')
+      vim.lsp.enable('nixd')
+      vim.lsp.enable('zls')
+      vim.lsp.enable('terraformls')
+      vim.lsp.enable('jdtls')
+      vim.lsp.enable('lua_ls')
+      vim.lsp.enable('svelte')
+      vim.lsp.config('yamlls', {
         settings = {
-          yaml = {
+          ['yamlls'] = {
             schemas = {
               -- kubernetes = "*.yaml",
               ["http://json.schemastore.org/github-workflow"] = ".github/workflows/*",
@@ -26,8 +24,9 @@ return {
               ["http://json.schemastore.org/chart"] = "Chart.{yml,yaml}",
             },
           },
-        },
-      }
+        }
+      })
+      vim.lsp.enable('yamlls')
 
       if not NIX then
         require("mason-lspconfig").setup {
